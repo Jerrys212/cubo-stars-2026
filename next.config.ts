@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -9,6 +10,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    unoptimized: true,
   },
 };
 
