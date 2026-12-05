@@ -80,7 +80,6 @@ export const TEXT = {
   nextLabel: "SIGUIENTE",
   back: "← REGRESAR",
   countdown: { corner: "THE SHOW IS ABOUT TO BEGIN" },
-  logoPlaceholder: "LOGO AQUÍ",
   logoAlt: "MÉXICO AL CUBO",
   cover: {
     kicker: "MÉXICO AL CUBO PRESENTA",

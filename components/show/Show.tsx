@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { preload } from "react-dom";
 import { Ambience } from "@/components/effects/Ambience";
 import { Closing } from "@/components/scenes/Closing";
 import { Collage } from "@/components/scenes/Collage";
@@ -14,7 +15,7 @@ import { Tease } from "@/components/scenes/Tease";
 import { TextTransition } from "@/components/scenes/TextTransition";
 import { Welcome } from "@/components/scenes/Welcome";
 import { Winner } from "@/components/scenes/Winner";
-import { DURATIONS, TEXT, type Place } from "@/lib/show-config";
+import { DURATIONS, IMAGES, TEXT, type Place } from "@/lib/show-config";
 import { Stage16x9 } from "./Stage16x9";
 import { SCENE, ShowEngine, canGoBack, phrasesFor, type Scene, type ShowState } from "./show-engine";
 import { useShowKeyboard } from "./use-show-keyboard";
@@ -90,6 +91,7 @@ function SceneView({ state, onNext }: { state: ShowState; onNext: () => void }) 
 }
 
 export function Show() {
+  preload(IMAGES.logo, { as: "image" });
   const [engine] = useState(() => new ShowEngine());
   const state = useSyncExternalStore(engine.subscribe, engine.getSnapshot, engine.getSnapshot);
   const rootRef = useRef<HTMLDivElement>(null);

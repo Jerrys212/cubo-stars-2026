@@ -20,7 +20,10 @@ export function Podium({ names, onNext }: PodiumProps) {
       <div className="pod">
         <div className="pcol">
           <div className="pname up" style={{ animationDelay: "2.4s" }}>
-            <Star4 size={34} />
+            <div style={{ display: "flex", gap: 12 }}>
+              <Star4 size={34} />
+              <Star4 size={34} />
+            </div>
             <GoldText className="pn">{names[2]}</GoldText>
           </div>
           <div className="pblock" style={{ height: 380, animationDelay: "1.5s" }}>

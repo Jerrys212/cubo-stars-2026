@@ -170,15 +170,13 @@ h1, h2, p { margin: 0; }
 .cdwrap { position: relative; width: 1000px; height: 760px; }
 .cdn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
 .cdn.on { animation: cdPulse 1s cubic-bezier(.2, .7, .2, 1) both; }
-.num { font-size: 580px; font-weight: 900; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.num { font-size: 580px; font-weight: 900; line-height: 1; letter-spacing: -.04em; padding: 0 .08em; font-variant-numeric: tabular-nums; }
 @keyframes cdPulse { 0% { opacity: 0; transform: scale(1.55); } 22% { opacity: 1; transform: scale(1); } 50% { transform: scale(1.05); } 85% { opacity: 1; transform: scale(.97); } 100% { opacity: 0; transform: scale(.9); } }
 .ring { position: absolute; left: 50%; top: 50%; width: 660px; height: 660px; margin: -330px 0 0 -330px; border-radius: 50%; border: 2px solid rgba(244, 205, 120, .6); opacity: 0; }
 .cdn.on .ring { animation: ring 1s ease-out both; }
 @keyframes ring { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
 
-.logo { width: 300px; height: 110px; border-radius: 16px; border: 1.5px dashed rgba(233, 201, 119, .7); display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--color-label); font-size: 16px; font-weight: 700; letter-spacing: .24em; box-sizing: border-box; }
-.logo-slot { position: relative; display: flex; align-items: center; justify-content: center; }
-.logo-slot.ready { width: 460px; height: 150px; }
+.logo-slot { position: relative; width: 460px; height: 150px; }
 .logo-slot img { object-fit: contain; transition: opacity .4s ease; }
 
 .phs { position: relative; width: 1760px; height: 640px; }
