@@ -12,10 +12,11 @@ import { PhraseSequence } from "@/components/scenes/PhraseSequence";
 import { Podium } from "@/components/scenes/Podium";
 import { Tease } from "@/components/scenes/Tease";
 import { TextTransition } from "@/components/scenes/TextTransition";
+import { Welcome } from "@/components/scenes/Welcome";
 import { Winner } from "@/components/scenes/Winner";
 import { DURATIONS, TEXT, type Place } from "@/lib/show-config";
 import { Stage16x9 } from "./Stage16x9";
-import { SCENE, ShowEngine, phrasesFor, type Scene, type ShowState } from "./show-engine";
+import { SCENE, ShowEngine, canGoBack, phrasesFor, type Scene, type ShowState } from "./show-engine";
 import { useShowKeyboard } from "./use-show-keyboard";
 
 const HOT_SCENES = new Set<Scene>([SCENE.WIN_FIRST, SCENE.DRAW_FIRST, SCENE.SUSPENSE, SCENE.CLOSING]);
@@ -26,6 +27,8 @@ function winnerName(state: ShowState, place: Place) {
 
 function SceneView({ state, onNext }: { state: ShowState; onNext: () => void }) {
   switch (state.scene) {
+    case SCENE.WELCOME:
+      return <Welcome onNext={onNext} />;
     case SCENE.INTRO_COUNTDOWN:
       return <Countdown from={DURATIONS.introCountdownFrom} count={state.count} />;
     case SCENE.FINAL_COUNTDOWN:
@@ -53,7 +56,6 @@ function SceneView({ state, onNext }: { state: ShowState; onNext: () => void }) 
           seq={state.seq}
           ready={state.ready}
           holdLast
-          readyLabel={TEXT.sequence.outroReady}
           onNext={onNext}
         />
       );
@@ -105,6 +107,11 @@ export function Show() {
     rootRef.current?.focus({ preventScroll: true });
   }, [engine]);
 
+  const onBack = useCallback(() => {
+    engine.back();
+    rootRef.current?.focus({ preventScroll: true });
+  }, [engine]);
+
   const onReset = useCallback(() => {
     engine.reset();
     rootRef.current?.focus({ preventScroll: true });
@@ -117,9 +124,16 @@ export function Show() {
         <div className={state.leaving ? "stage leaving" : "stage"}>
           <SceneView key={state.scene} state={state} onNext={onNext} />
         </div>
-        <button type="button" className="reset" onClick={onReset}>
-          {TEXT.reset}
-        </button>
+        <div className="controls">
+          {canGoBack(state) ? (
+            <button type="button" className="ctrl" onClick={onBack}>
+              {TEXT.back}
+            </button>
+          ) : null}
+          <button type="button" className="ctrl" onClick={onReset}>
+            {TEXT.reset}
+          </button>
+        </div>
       </main>
     </Stage16x9>
   );

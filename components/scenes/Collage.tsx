@@ -1,4 +1,3 @@
-import { GoldText } from "@/components/ui/GoldText";
 import { PillButton } from "@/components/ui/PillButton";
 import { ScreenshotSlot } from "@/components/ui/ScreenshotSlot";
 import { Star4 } from "@/components/ui/Star4";
@@ -23,10 +22,10 @@ export function Collage({ onNext }: { onNext: () => void }) {
           <span className="kick">{t.kicker}</span>
         </div>
         <div className="up" style={{ animationDelay: "0.5s" }}>
-          <GoldText as="h2" style={{ fontSize: 116, fontWeight: 900, lineHeight: 1.02 }}>{t.title}</GoldText>
+          <h2 className="white" style={{ fontSize: 116, fontWeight: 900, lineHeight: 1.02 }}>{t.title}</h2>
         </div>
         <div className="up" style={{ animationDelay: "4.2s" }}>
-          <PillButton onClick={onNext}>{t.button}</PillButton>
+          <PillButton onClick={onNext} />
         </div>
       </div>
 

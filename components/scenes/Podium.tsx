@@ -12,9 +12,10 @@ export function Podium({ names, onNext }: PodiumProps) {
   return (
     <div className="scr" style={{ justifyContent: "flex-start" }}>
       <div className="up" style={{ animationDelay: "0.1s", marginTop: 84 }}>
-        <GoldText as="h2" style={{ margin: "0 auto", maxWidth: 1500, fontSize: 56, fontWeight: 900, lineHeight: 1.25 }}>
-          {TEXT.podium.title}
-        </GoldText>
+        <h2 style={{ margin: "0 auto", maxWidth: 1500, fontSize: 56, fontWeight: 900, lineHeight: 1.25 }}>
+          <span className="white" style={{ display: "block" }}>{TEXT.podium.titleFirstLine}</span>
+          <GoldText style={{ display: "block" }}>{TEXT.podium.titleSecondLine}</GoldText>
+        </h2>
       </div>
       <div className="pod">
         <div className="pcol">
@@ -50,7 +51,7 @@ export function Podium({ names, onNext }: PodiumProps) {
         </div>
       </div>
       <div className="up" style={{ position: "absolute", right: 120, top: 230, animationDelay: "5s" }}>
-        <PillButton size="sm" onClick={onNext}>{TEXT.podium.button}</PillButton>
+        <PillButton size="sm" onClick={onNext} />
       </div>
     </div>
   );

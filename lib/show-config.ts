@@ -4,6 +4,7 @@ export type PhraseFx = "glitch" | "mega" | "mega2";
 export interface Phrase {
   text: string;
   fx?: PhraseFx;
+  gold?: boolean;
   durationMs?: number;
 }
 
@@ -27,8 +28,8 @@ export const INTRO_PHRASES: readonly Phrase[] = [
   { text: "HICIERON BLOGS" },
   { text: "DESCUBRIERON NUEVAS HABILIDADES" },
   { text: "", durationMs: 1300 },
-  { text: "PLOT TWIST…", fx: "glitch", durationMs: 3400 },
-  { text: "¡HICIERON MARKETING!", fx: "mega", durationMs: 3800 },
+  { text: "PLOT TWIST…", fx: "glitch", gold: true, durationMs: 3400 },
+  { text: "¡HICIERON MARKETING!", fx: "mega", gold: true, durationMs: 3800 },
   { text: "SÓLO NECESITABAN UN PEQUEÑO EMPUJÓN PARA DESCUBRIRLO.", durationMs: 3400 },
   { text: "PERO TODA GRAN HISTORIA TIENE SUS ESTRELLAS…", durationMs: 3200 },
   { text: "Y HOY ES… MOMENTO DE DESCUBRIRLAS.", durationMs: 3600 },
@@ -61,7 +62,8 @@ export const DURATIONS = {
   drawKickoffMs: 120,
   drawSettleMs: 250,
   drawAutoAdvanceMs: 2800,
-  drawSpinSeconds: { regular: 5.8, first: 8.8 },
+  drawSpinSeconds: { regular: 7, first: 10 },
+  drawEasing: "cubic-bezier(.4,.2,.3,1)",
   reelLength: { regular: 48, first: 74 },
   sealFadeSeconds: 1.6,
   sealLeadSeconds: 2.4,
@@ -73,6 +75,10 @@ export const IMAGES = {
 };
 
 export const TEXT = {
+  welcome: { title: "BIENVENIDOS", button: "INICIAR" },
+  next: "→",
+  nextLabel: "SIGUIENTE",
+  back: "← REGRESAR",
   countdown: { corner: "THE SHOW IS ABOUT TO BEGIN" },
   logoPlaceholder: "LOGO AQUÍ",
   logoAlt: "MÉXICO AL CUBO",
@@ -86,7 +92,6 @@ export const TEXT = {
   collage: {
     kicker: "CUBO STARS 2026",
     title: "¡MIRA TODO LO QUE CREARON!",
-    button: "CONTINUAR →",
     placeholder: "CAPTURA AQUÍ",
     cards: [
       "IDEAS QUE INSPIRAN",
@@ -100,45 +105,39 @@ export const TEXT = {
   sequence: {
     introMessage: "LA PRIMERA ESTRELLA ESTÁ POR APARECER…",
     introReady: "¿ESTÁN LISTOS?",
-    outroReady: "CONTINUAR →",
   },
   draw: {
-    kicker: "SELECCIÓN EN VIVO",
+    kicker: "EN VIVO",
     titles: { 3: "TERCER LUGAR", 2: "SEGUNDO LUGAR", 1: "PRIMER LUGAR" } satisfies Record<Place, string>,
     idle: "¿QUIÉN SERÁ?",
     start: "INICIAR REVELACIÓN",
     spinning: "REVELANDO…",
     found: "¡TENEMOS ESTRELLA!",
-    revealFirst: "REVELAR AL GANADOR →",
     sealTitle: "LA ESTRELLA HA SIDO ELEGIDA",
-    sealSubtitle: "EL NOMBRE SE REVELARÁ EN UN INSTANTE",
   },
   winners: {
     3: {
-      place: "¡TERCER LUGAR!",
+      place: "TERCER LUGAR",
       tag: "¡TU CREATIVIDAD BRILLÓ!",
       body: "POR ATREVERTE A CREAR, COMPARTIR TUS IDEAS Y DEMOSTRAR QUE SIEMPRE HAY UNA NUEVA FORMA DE CONSTRUIR HISTORIAS. ¡FELICIDADES!",
-      button: "SIGUIENTE PREMIO →",
     },
     2: {
-      place: "¡SEGUNDO LUGAR!",
+      place: "SEGUNDO LUGAR",
       tag: "¡UNA ESTRELLA IMPARABLE!",
       body: "TU CREATIVIDAD, INICIATIVA Y CONSTANCIA FUERON CONSTRUYENDO ALGO EXTRAORDINARIO. ¡FELICIDADES!",
-      button: "SIGUIENTE →",
     },
     1: {
-      place: "¡PRIMER LUGAR!",
+      place: "PRIMER LUGAR",
       tag: "¡CONSTRUCTOR DE ESTRELLAS!",
       body: "TE LLEVAS LA ESTRELLA MÁS BRILLANTE DE ESTA EDICIÓN. CON TU COMPROMISO, CREATIVIDAD Y ENTUSIASMO CONSTRUISTE ALGO EXTRAORDINARIO. ¡FELICIDADES!",
-      button: "VER EL PODIO →",
     },
-  } satisfies Record<Place, { place: string; tag: string; body: string; button: string }>,
+  } satisfies Record<Place, { place: string; tag: string; body: string }>,
   secondPlaceTransition: "¿QUIÉN OCUPARÁ EL SEGUNDO LUGAR?",
   lastStar: { title: "SOLO QUEDA UNA ESTRELLA", button: "¿LISTOS?" },
   suspense: "Y EL GANADOR ES",
   podium: {
-    title: "TRES ESTRELLAS QUE DEMOSTRARON QUE LAS GRANDES IDEAS SE CONSTRUYEN.",
-    button: "CONTINUAR →",
+    titleFirstLine: "TRES ESTRELLAS QUE DEMOSTRARON QUE LAS",
+    titleSecondLine: "GRANDES IDEAS SE CONSTRUYEN.",
   },
   tease: { first: "¿CREÍAN QUE ESTO ERA TODO?", second: "NOS VEMOS PRONTO" },
   closing: { brand: "CUBO STARS", year: "2027", tagline: "TO BE CONTINUED" },

@@ -23,14 +23,16 @@ export function useShowKeyboard(engine: ShowEngine) {
         return;
       }
 
-      if (!ADVANCE_KEYS.has(event.key) && event.code !== "Space") return;
+      const isBack = event.key === "ArrowLeft";
+      if (!isBack && !ADVANCE_KEYS.has(event.key) && event.code !== "Space") return;
 
       // Stops a focused button from also firing its own click when Space is released.
       event.preventDefault();
       if (document.activeElement instanceof HTMLButtonElement) document.activeElement.blur();
 
       if (event.repeat || engine.isKeyboardLocked()) return;
-      engine.next();
+      if (isBack) engine.back();
+      else engine.next();
     };
 
     window.addEventListener("keydown", onKeyDown);

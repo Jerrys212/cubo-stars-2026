@@ -22,7 +22,7 @@ export function Cover({ onNext }: { onNext: () => void }) {
         </GoldText>
       </div>
       <div className="up" style={{ animationDelay: "1.8s", marginTop: 30 }}>
-        <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: "0.7em", color: "var(--color-gold-300)", paddingLeft: "0.7em" }}>
+        <div style={{ fontSize: 44, fontWeight: 400, letterSpacing: "0.7em", color: "var(--color-white)", paddingLeft: "0.7em" }}>
           {t.subtitle}
         </div>
       </div>

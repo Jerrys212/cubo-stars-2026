@@ -9,6 +9,7 @@ import {
 } from "@/lib/show-config";
 
 export const SCENE = {
+  WELCOME: 0,
   INTRO_COUNTDOWN: 1,
   COVER: 2,
   COLLAGE: 3,
@@ -65,6 +66,7 @@ const DRAW_SCENES: Partial<Record<Scene, Place>> = {
 };
 
 const NEXT_SCENE: Partial<Record<Scene, Scene>> = {
+  [SCENE.WELCOME]: SCENE.INTRO_COUNTDOWN,
   [SCENE.COVER]: SCENE.COLLAGE,
   [SCENE.COLLAGE]: SCENE.INTRO_PHRASES,
   [SCENE.WIN_THIRD]: SCENE.TO_SECOND,
@@ -77,6 +79,19 @@ const NEXT_SCENE: Partial<Record<Scene, Scene>> = {
   [SCENE.TEASE]: SCENE.CLOSING,
 };
 
+const PREV_SCENE: Partial<Record<Scene, Scene>> = {
+  [SCENE.COLLAGE]: SCENE.COVER,
+  [SCENE.INTRO_PHRASES]: SCENE.COLLAGE,
+  [SCENE.DRAW_THIRD]: SCENE.INTRO_PHRASES,
+  [SCENE.DRAW_SECOND]: SCENE.WIN_THIRD,
+  [SCENE.LAST_STAR]: SCENE.WIN_SECOND,
+  [SCENE.DRAW_FIRST]: SCENE.LAST_STAR,
+  [SCENE.PODIUM]: SCENE.WIN_FIRST,
+  [SCENE.OUTRO_PHRASES]: SCENE.PODIUM,
+  [SCENE.TEASE]: SCENE.OUTRO_PHRASES,
+  [SCENE.CLOSING]: SCENE.OUTRO_PHRASES,
+};
+
 const ADVANCE_COOLDOWN_MS = 250;
 
 function idleDraw(place: Place): DrawState {
@@ -85,7 +100,7 @@ function idleDraw(place: Place): DrawState {
 
 function createInitialState(): ShowState {
   return {
-    scene: SCENE.INTRO_COUNTDOWN,
+    scene: SCENE.WELCOME,
     leaving: false,
     count: DURATIONS.introCountdownFrom,
     seq: -1,
@@ -100,7 +115,7 @@ function createInitialState(): ShowState {
 function entryState(scene: Scene): Partial<ShowState> {
   if (scene === SCENE.INTRO_COUNTDOWN) return { count: DURATIONS.introCountdownFrom };
   if (scene === SCENE.FINAL_COUNTDOWN) return { count: DURATIONS.finalCountdownFrom };
-  if (scene === SCENE.INTRO_PHRASES || scene === SCENE.OUTRO_PHRASES) return { seq: -1, ready: 0 };
+  if (isPhraseScene(scene)) return { seq: -1, ready: 0 };
   const place = DRAW_SCENES[scene];
   if (place) return { draw: idleDraw(place) };
   if (scene === SCENE.TEASE) return { tease: -1 };
@@ -109,6 +124,21 @@ function entryState(scene: Scene): Partial<ShowState> {
 
 export function phrasesFor(scene: Scene): readonly Phrase[] {
   return scene === SCENE.OUTRO_PHRASES ? OUTRO_PHRASES : INTRO_PHRASES;
+}
+
+function isPhraseScene(scene: Scene) {
+  return scene === SCENE.INTRO_PHRASES || scene === SCENE.OUTRO_PHRASES;
+}
+
+function canStepBackInPhrases(state: ShowState) {
+  return isPhraseScene(state.scene) && (state.seq > 0 || state.ready > 0);
+}
+
+export function canGoBack(state: ShowState) {
+  if (state.leaving) return false;
+  if (canStepBackInPhrases(state)) return true;
+  if (DRAW_SCENES[state.scene] !== undefined && state.draw.phase !== "idle") return false;
+  return PREV_SCENE[state.scene] !== undefined;
 }
 
 export function isCountdown(scene: Scene) {
@@ -135,7 +165,6 @@ export class ShowEngine {
     this.clearTimers();
     this.lastAdvanceAt = 0;
     this.set(createInitialState());
-    this.enter(SCENE.INTRO_COUNTDOWN);
   }
 
   reset() {
@@ -152,9 +181,7 @@ export class ShowEngine {
   }
 
   next() {
-    const now = Date.now();
-    if (now - this.lastAdvanceAt < ADVANCE_COOLDOWN_MS) return;
-    this.lastAdvanceAt = now;
+    if (this.isCoolingDown()) return;
 
     const s = this.state;
     if (s.leaving) return;
@@ -183,6 +210,23 @@ export class ShowEngine {
 
     const target = NEXT_SCENE[scene];
     if (target) this.go(target);
+  }
+
+  back() {
+    if (this.isCoolingDown()) return;
+
+    const s = this.state;
+    if (!canGoBack(s)) return;
+    if (canStepBackInPhrases(s)) return this.previousPhrase();
+    const target = PREV_SCENE[s.scene];
+    if (target !== undefined) this.go(target);
+  }
+
+  private isCoolingDown() {
+    const now = Date.now();
+    if (now - this.lastAdvanceAt < ADVANCE_COOLDOWN_MS) return true;
+    this.lastAdvanceAt = now;
+    return false;
   }
 
   private set(patch: Partial<ShowState>) {
@@ -221,7 +265,7 @@ export class ShowEngine {
 
   private enter(scene: Scene) {
     if (isCountdown(scene)) this.tickCountdown();
-    if (scene === SCENE.INTRO_PHRASES || scene === SCENE.OUTRO_PHRASES) {
+    if (isPhraseScene(scene)) {
       this.after(DURATIONS.phraseStartDelayMs, () => this.runPhrase(0));
     }
     if (scene === SCENE.TO_SECOND) {
@@ -272,6 +316,16 @@ export class ShowEngine {
     this.runPhrase(index + 1);
   }
 
+  private previousPhrase() {
+    const list = phrasesFor(this.state.scene);
+    const { seq, ready } = this.state;
+    let target = ready > 0 || seq >= list.length ? list.length - 1 : seq - 1;
+    while (target > 0 && list[target].text === "") target--;
+    this.clearTimers();
+    this.set({ ready: 0 });
+    this.runPhrase(target);
+  }
+
   private afterDraw(place: Place): Scene {
     if (place === 1) return SCENE.FINAL_COUNTDOWN;
     return place === 3 ? SCENE.WIN_THIRD : SCENE.WIN_SECOND;
@@ -296,7 +350,7 @@ export class ShowEngine {
     this.after(DURATIONS.drawKickoffMs, () => {
       this.setDraw({
         offsetY: -(winnerIndex - 1) * REEL_ROW,
-        transition: `transform ${spinSeconds}s cubic-bezier(.08,.62,.04,1)`,
+        transition: `transform ${spinSeconds}s ${DURATIONS.drawEasing}`,
       });
     });
 

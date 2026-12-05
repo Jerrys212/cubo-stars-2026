@@ -3,11 +3,8 @@ import { Star4 } from "@/components/ui/Star4";
 import { FX } from "./fx-data";
 
 const BEAMS = [
-  { left: "10%", delay: "-2s" },
-  { left: "29%", delay: "-7s", duration: "14s" },
-  { left: "50%", delay: "-4s", duration: "10s" },
-  { left: "71%", delay: "-9s", duration: "13s" },
-  { left: "90%", delay: "-1s" },
+  { side: "left", left: "3%", delay: "-2s" },
+  { side: "right", left: "97%", delay: "-7s" },
 ];
 
 function StaticLayers() {
@@ -38,8 +35,8 @@ export const Ambience = memo(function Ambience({ hot }: { hot: boolean }) {
       <div className="layer top-glow" />
       <div className={hot ? "layer beams hot" : "layer beams"}>
         {BEAMS.map((b) => (
-          <div key={b.left} className="bw" style={{ left: b.left }}>
-            <div className="beam" style={{ animationDelay: b.delay, animationDuration: b.duration }} />
+          <div key={b.side} className="bw" style={{ left: b.left }}>
+            <div className={`beam ${b.side}`} style={{ animationDelay: b.delay }} />
           </div>
         ))}
       </div>

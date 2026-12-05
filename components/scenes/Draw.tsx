@@ -13,7 +13,7 @@ const SEAL_STARS = [
 function buttonLabel(draw: DrawState) {
   const t = TEXT.draw;
   if (draw.phase === "spin") return t.spinning;
-  if (draw.phase === "done") return draw.place === 1 ? t.revealFirst : t.found;
+  if (draw.phase === "done") return t.found;
   return t.start;
 }
 
@@ -29,7 +29,7 @@ export function Draw({ draw, onNext }: { draw: DrawState; onNext: () => void }) 
     <div className="scr">
       <div className="up" style={{ animationDelay: "0.2s", display: "flex", alignItems: "center", gap: 16 }}>
         <span className="dot" />
-        <span className="kick">{t.kicker}</span>
+        <span className="kick white">{t.kicker}</span>
       </div>
       <div className="zoom" style={{ animationDelay: "0.5s", marginTop: 18 }}>
         <GoldText as="h2" hot style={{ fontSize: 140, fontWeight: 900, lineHeight: 1.05 }}>{t.titles[draw.place]}</GoldText>
@@ -64,13 +64,16 @@ export function Draw({ draw, onNext }: { draw: DrawState; onNext: () => void }) 
                 {SEAL_STARS.map((d) => <path key={d} d={d} fill="var(--color-ink)" />)}
               </svg>
               <span className="s1">{t.sealTitle}</span>
-              <span className="s2">{t.sealSubtitle}</span>
             </div>
           ) : null}
         </div>
       </div>
       <div className="up" style={{ animationDelay: "1.4s", marginTop: 60 }}>
-        <PillButton breath disabled={buttonDisabled} onClick={onNext}>{buttonLabel(draw)}</PillButton>
+        {isFirst && draw.phase === "done" ? (
+          <PillButton breath tone="light" onClick={onNext} />
+        ) : (
+          <PillButton breath tone="light" disabled={buttonDisabled} onClick={onNext}>{buttonLabel(draw)}</PillButton>
+        )}
       </div>
     </div>
   );

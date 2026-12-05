@@ -9,7 +9,7 @@ interface PhraseSequenceProps {
   seq: number;
   ready: ReadyStep;
   holdLast: boolean;
-  readyLabel: string;
+  readyLabel?: string;
   message?: string;
   onNext: () => void;
 }
@@ -34,16 +34,20 @@ export function PhraseSequence({ phrases, seq, ready, holdLast, readyLabel, mess
       <div className="phs">
         {phrases.map((phrase, i) => (
           <div key={i} className={phraseClass(phrase, i, seq, holdLast, phrases.length)} aria-hidden={i !== seq}>
-            <span className="tx gold">{phrase.text}</span>
+            <span className={phrase.gold ? "tx gold" : "tx white"}>{phrase.text}</span>
           </div>
         ))}
         {message && ready === 2 ? (
-          <div className="msg up"><span className="tx gold">{message}</span></div>
+          <div className="msg up"><span className="tx white">{message}</span></div>
         ) : null}
       </div>
       {ready === 1 ? (
-        <div className="up ready-cta">
-          <PillButton breath size="lg" onClick={onNext}>{readyLabel}</PillButton>
+        <div className={holdLast ? "up ready-cta" : "up ready-cta center"}>
+          {readyLabel ? (
+            <PillButton breath size="lg" onClick={onNext}>{readyLabel}</PillButton>
+          ) : (
+            <PillButton breath size="lg" onClick={onNext} />
+          )}
         </div>
       ) : null}
       {showFlash ? <GlitchFlash key={seq} /> : null}
