@@ -1,4 +1,5 @@
 import { PillButton } from "@/components/ui/PillButton";
+import { RichText } from "@/components/ui/RichText";
 import { ScreenshotSlot } from "@/components/ui/ScreenshotSlot";
 import { Star4 } from "@/components/ui/Star4";
 import { IMAGES, TEXT } from "@/lib/show-config";
@@ -22,7 +23,7 @@ export function Collage({ onNext }: { onNext: () => void }) {
           <span className="kick">{t.kicker}</span>
         </div>
         <div className="up" style={{ animationDelay: "0.5s" }}>
-          <h2 className="white" style={{ fontSize: 116, fontWeight: 900, lineHeight: 1.02 }}>{t.title}</h2>
+          <h2 className="white" style={{ fontSize: 116, fontWeight: 900, lineHeight: 1.02 }}><RichText text={t.title} /></h2>
         </div>
         <div className="up" style={{ animationDelay: "4.2s" }}>
           <PillButton onClick={onNext} />

@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { GoldText } from "@/components/ui/GoldText";
 import { LogoSlot } from "@/components/ui/LogoSlot";
 import { PillButton } from "@/components/ui/PillButton";
 import { Star4 } from "@/components/ui/Star4";
-import { TEXT } from "@/lib/show-config";
+import { IMAGES, TEXT } from "@/lib/show-config";
 
 export function Cover({ onNext }: { onNext: () => void }) {
   const t = TEXT.cover;
@@ -33,6 +34,9 @@ export function Cover({ onNext }: { onNext: () => void }) {
       </div>
       <div className="up" style={{ animationDelay: "3s", marginTop: 64 }}>
         <PillButton breath onClick={onNext}>{t.button}</PillButton>
+      </div>
+      <div className="up" style={{ position: "absolute", right: 110, bottom: 60, animationDelay: "3.4s" }}>
+        <Image className="bob" src={IMAGES.mascot} alt={TEXT.mascotAlt} width={415} height={440} loading="eager" />
       </div>
     </div>
   );

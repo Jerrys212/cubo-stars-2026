@@ -1,6 +1,7 @@
 import { Burst } from "@/components/effects/Burst";
 import { GlitchFlash } from "@/components/effects/GlitchFlash";
 import { PillButton } from "@/components/ui/PillButton";
+import { RichText } from "@/components/ui/RichText";
 import type { Phrase } from "@/lib/show-config";
 import type { ReadyStep } from "@/components/show/show-engine";
 
@@ -34,7 +35,7 @@ export function PhraseSequence({ phrases, seq, ready, holdLast, readyLabel, mess
       <div className="phs">
         {phrases.map((phrase, i) => (
           <div key={i} className={phraseClass(phrase, i, seq, holdLast, phrases.length)} aria-hidden={i !== seq}>
-            <span className={phrase.gold ? "tx gold" : "tx white"}>{phrase.text}</span>
+            <span className={phrase.gold ? "tx gold" : "tx white"}><RichText text={phrase.text} /></span>
           </div>
         ))}
         {message && ready === 2 ? (

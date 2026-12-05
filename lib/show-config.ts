@@ -2,6 +2,7 @@ export type Place = 1 | 2 | 3;
 export type PhraseFx = "glitch" | "mega" | "mega2";
 
 export interface Phrase {
+  // *palabras* se pintan doradas y \n parte el renglón.
   text: string;
   fx?: PhraseFx;
   gold?: boolean;
@@ -36,14 +37,14 @@ export const INTRO_PHRASES: readonly Phrase[] = [
 ];
 
 export const OUTRO_PHRASES: readonly Phrase[] = [
-  { text: "¡ESPEREN! UNA ÚLTIMA COSA…", durationMs: 3000 },
-  { text: "CADA UNO DE USTEDES FUE PARTE DE ESTA HISTORIA", durationMs: 3200 },
+  { text: "¡ESPEREN!\nUNA ÚLTIMA COSA…", durationMs: 3000 },
+  { text: "CADA UNO DE USTEDES FUE PARTE DE ESTA *HISTORIA*", durationMs: 3200 },
   { text: "CADA IDEA" },
   { text: "CADA PUBLICACIÓN" },
   { text: "CADA INTENTO" },
-  { text: "HICIERON QUE CUBO STARS FUERA MUCHO MÁS…", durationMs: 3200 },
-  { text: "¡DEMOSTRARON QUE LAS GRANDES COSAS SE CONSTRUYEN JUNTOS!", durationMs: 3600 },
-  { text: "GRACIAS POR BRILLAR", fx: "mega2", durationMs: 2600 },
+  { text: "HICIERON QUE *CUBO STARS* FUERA MUCHO MÁS…", durationMs: 3200 },
+  { text: "¡DEMOSTRARON QUE LAS GRANDES COSAS SE *CONSTRUYEN JUNTOS!*", durationMs: 3600 },
+  { text: "GRACIAS POR BRILLAR", fx: "mega2", gold: true, durationMs: 2600 },
 ];
 
 export const DURATIONS = {
@@ -71,6 +72,7 @@ export const DURATIONS = {
 
 export const IMAGES = {
   logo: "/images/logo.png",
+  mascot: "/images/cubo.png",
   screenshots: [1, 2, 3, 4, 5, 6].map((n) => `/images/captura-${n}.png`),
 };
 
@@ -81,6 +83,7 @@ export const TEXT = {
   back: "← REGRESAR",
   countdown: { corner: "THE SHOW IS ABOUT TO BEGIN" },
   logoAlt: "MÉXICO AL CUBO",
+  mascotAlt: "CUBO, LA MASCOTA DE MÉXICO AL CUBO",
   cover: {
     kicker: "MÉXICO AL CUBO PRESENTA",
     title: "CUBO STARS 2026",
@@ -90,7 +93,7 @@ export const TEXT = {
   },
   collage: {
     kicker: "CUBO STARS 2026",
-    title: "¡MIRA TODO LO QUE CREARON!",
+    title: "¡MIRA TODO LO QUE *CREARON!*",
     placeholder: "CAPTURA AQUÍ",
     cards: [
       "IDEAS QUE INSPIRAN",

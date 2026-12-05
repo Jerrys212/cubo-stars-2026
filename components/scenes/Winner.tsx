@@ -39,7 +39,7 @@ export function Winner({ place, name, onNext }: { place: Place; name: string; on
         <p className="wbody">{t.body}</p>
       </div>
       <div className="up" style={{ animationDelay: `${epic ? 3.6 : 3.2}s`, marginTop: epic ? 46 : 54 }}>
-        <PillButton onClick={onNext} />
+        <PillButton narrow onClick={onNext} />
       </div>
     </div>
   );

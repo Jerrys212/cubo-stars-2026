@@ -70,9 +70,9 @@ export function Draw({ draw, onNext }: { draw: DrawState; onNext: () => void }) 
       </div>
       <div className="up" style={{ animationDelay: "1.4s", marginTop: 60 }}>
         {isFirst && draw.phase === "done" ? (
-          <PillButton breath tone="light" onClick={onNext} />
+          <PillButton breath weight="thin" onClick={onNext} />
         ) : (
-          <PillButton breath tone="light" disabled={buttonDisabled} onClick={onNext}>{buttonLabel(draw)}</PillButton>
+          <PillButton breath weight="thin" disabled={buttonDisabled} onClick={onNext}>{buttonLabel(draw)}</PillButton>
         )}
       </div>
     </div>

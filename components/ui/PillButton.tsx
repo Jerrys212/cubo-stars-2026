@@ -5,16 +5,17 @@ interface PillButtonProps {
   onClick: () => void;
   breath?: boolean;
   size?: "md" | "lg" | "lg-wide" | "sm";
-  tone?: "ink" | "light";
+  weight?: "bold" | "thin";
+  narrow?: boolean;
   disabled?: boolean;
   children?: ReactNode;
 }
 
 const SIZE_CLASS = { md: "", lg: "pill-lg", "lg-wide": "pill-lg wide", sm: "pill-sm" } as const;
 
-export function PillButton({ onClick, breath = false, size = "md", tone = "ink", disabled = false, children }: PillButtonProps) {
+export function PillButton({ onClick, breath = false, size = "md", weight = "bold", narrow = false, disabled = false, children }: PillButtonProps) {
   const isArrow = children === undefined;
-  const classes = ["pill", SIZE_CLASS[size], breath ? "breath" : "", tone === "light" ? "light" : "", isArrow ? "arrow" : ""]
+  const classes = ["pill", SIZE_CLASS[size], breath ? "breath" : "", weight === "thin" ? "thin" : "", isArrow ? "arrow" : "", narrow ? "narrow" : ""]
     .filter(Boolean)
     .join(" ");
   return (

@@ -133,6 +133,7 @@ body {
 @keyframes zoom { 0% { opacity: 0; transform: scale(1.6); filter: blur(20px); } 60% { opacity: 1; filter: none; } 100% { opacity: 1; transform: none; filter: none; } }
 .kick { font-weight: 700; font-size: 22px; letter-spacing: .42em; color: var(--color-label); line-height: 1.6; }
 .white { color: var(--color-white); text-shadow: 0 0 28px rgba(255, 214, 130, .35); }
+.white .gold { text-shadow: none; }
 .st { display: block; }
 h1, h2, p { margin: 0; }
 
@@ -144,14 +145,16 @@ h1, h2, p { margin: 0; }
   box-shadow: 0 10px 40px rgba(230, 180, 80, .35), 0 0 90px rgba(230, 180, 80, .18);
   transition: transform .25s ease, box-shadow .25s ease, opacity .3s ease;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .pill:hover:not(:disabled) { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 50px rgba(240, 190, 90, .5), 0 0 120px rgba(240, 190, 90, .3); }
 .pill:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 .pill-lg { font-size: 34px; padding: 32px 80px; }
 .pill-lg.wide { padding: 32px 90px; }
 .pill-sm { font-size: 20px; padding: 20px 44px; }
-.pill.light { color: var(--color-white); font-weight: 400; text-shadow: 0 1px 3px rgba(27, 18, 3, .6); }
+.pill.thin { font-weight: 400; }
 .pill.arrow { font-size: 52px; line-height: 1; letter-spacing: 0; padding: 18px 84px 24px; }
+.pill.arrow.narrow { padding-inline: 56px; }
 .pill-sm.arrow { font-size: 34px; padding: 10px 52px 14px; }
 .breath { animation: breath 2.6s ease-in-out infinite; }
 @keyframes breath { 0%, 100% { box-shadow: 0 10px 40px rgba(230, 180, 80, .35), 0 0 60px rgba(230, 180, 80, .15); } 50% { box-shadow: 0 10px 50px rgba(240, 190, 90, .55), 0 0 130px rgba(240, 190, 90, .35); } }

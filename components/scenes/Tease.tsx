@@ -7,7 +7,7 @@ export function Tease({ step }: { step: TeaseStep }) {
   return (
     <div className="scr">
       <div className="phs">
-        <div className={firstClass}><span className="tx gold">{TEXT.tease.first}</span></div>
+        <div className={firstClass}><span className="tx white">{TEXT.tease.first}</span></div>
         <div className={secondClass}><span className="tx gold hotter" style={{ fontSize: 150 }}>{TEXT.tease.second}</span></div>
       </div>
     </div>
