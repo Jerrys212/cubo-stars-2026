@@ -106,15 +106,14 @@ body {
   background: linear-gradient(180deg, rgba(255, 224, 155, .34), rgba(255, 210, 130, .10) 55%, rgba(255, 210, 130, 0) 88%);
   clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
   transform-origin: 50% 0; filter: blur(14px);
-  animation: 9s ease-in-out infinite;
 }
-.beam.left { transform: rotate(-34deg); animation-name: swayLeft; }
-.beam.right { transform: rotate(34deg); animation-name: swayRight; }
-@keyframes swayLeft { 0%, 100% { transform: rotate(-46deg); } 30% { transform: rotate(-16deg); } 55% { transform: rotate(-36deg); } 78% { transform: rotate(-12deg); } }
-@keyframes swayRight { 0%, 100% { transform: rotate(46deg); } 30% { transform: rotate(16deg); } 55% { transform: rotate(36deg); } 78% { transform: rotate(12deg); } }
-.bw { animation: beamPulse 3.8s ease-in-out infinite; }
-.bw:nth-child(2) { animation-delay: -1.9s; }
-@keyframes beamPulse { 0%, 100% { opacity: 1; } 40% { opacity: .55; } 70% { opacity: .9; } }
+.beam.left { transform: rotate(-34deg); animation: swayLeft 7s ease-in-out infinite; }
+.beam.right { transform: rotate(34deg); animation: swayRight 7s ease-in-out infinite; }
+@keyframes swayLeft { 0%, 100% { transform: rotate(-58deg); } 22% { transform: rotate(-8deg); } 45% { transform: rotate(-40deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(-30deg); } }
+@keyframes swayRight { 0%, 100% { transform: rotate(58deg); } 22% { transform: rotate(8deg); } 45% { transform: rotate(40deg); } 62% { transform: rotate(2deg); } 82% { transform: rotate(30deg); } }
+.bw { animation: beamPulse 2.4s ease-in-out infinite; }
+.bw:nth-child(2) { animation-delay: -1.2s; }
+@keyframes beamPulse { 0%, 100% { opacity: 1; } 35% { opacity: .4; } 60% { opacity: .95; } 80% { opacity: .6; } }
 .pt {
   position: absolute; bottom: -20px; border-radius: 50%;
   background: radial-gradient(circle, #FFF6D8 0%, var(--color-ember) 45%, rgba(242, 199, 102, 0) 72%);

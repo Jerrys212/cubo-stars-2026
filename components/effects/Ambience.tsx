@@ -4,7 +4,7 @@ import { FX } from "./fx-data";
 
 const BEAMS = [
   { side: "left", left: "3%", delay: "-2s" },
-  { side: "right", left: "97%", delay: "-4.5s" },
+  { side: "right", left: "97%", delay: "-3.6s" },
 ];
 
 function StaticLayers() {
