@@ -4,8 +4,13 @@ export function pickRandom<T>(list: readonly T[], random: Random = Math.random):
   return list[Math.floor(random() * list.length)];
 }
 
-export function drawWinner(pool: readonly string[], random: Random = Math.random): string {
+export function drawWinner(
+  pool: readonly string[],
+  forced?: string,
+  random: Random = Math.random,
+): string {
   if (pool.length === 0) throw new Error("No quedan participantes para el sorteo");
+  if (forced && pool.includes(forced)) return forced;
   return pickRandom(pool, random);
 }
 

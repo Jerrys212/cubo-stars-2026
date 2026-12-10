@@ -6,6 +6,7 @@ import {
   PARTICIPANTS,
   type Phrase,
   type Place,
+  WINNERS,
 } from "@/lib/show-config";
 
 export const SCENE = {
@@ -334,7 +335,7 @@ export class ShowEngine {
   private startDraw() {
     const { place } = this.state.draw;
     const pool = this.state.pool;
-    const winner = drawWinner(pool);
+    const winner = drawWinner(pool, WINNERS[place]);
     const isFirst = place === 1;
     const { strip, winnerIndex } = buildReel(
       pool,

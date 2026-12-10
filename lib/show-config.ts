@@ -21,6 +21,13 @@ export const PARTICIPANTS: readonly string[] = [
   "Salvador Cabeza",
 ];
 
+// El sorteo se ve al azar, pero siempre cae en estos nombres.
+export const WINNERS: Readonly<Record<Place, string>> = {
+  3: "Brenda Elizalde",
+  2: "Renata Reyes",
+  1: "Fernanda Zamora",
+};
+
 export const INTRO_PHRASES: readonly Phrase[] = [
   { text: "SE ATREVIERON A CREAR" },
   { text: "SE CONVIRTIERON EN EDITORES" },
