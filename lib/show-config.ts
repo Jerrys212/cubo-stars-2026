@@ -80,7 +80,7 @@ export const DURATIONS = {
 export const IMAGES = {
   logo: "/images/logo.png",
   mascot: "/images/cubo.png",
-  screenshots: [1, 2, 3, 4, 5, 6].map((n) => `/images/captura-${n}.png`),
+  screenshots: [1, 2, 3, 4, 5, 6].map((n) => `/images/captura-${n}.jpg`),
 };
 
 export const TEXT = {
